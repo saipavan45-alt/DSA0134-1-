@@ -1,0 +1,144 @@
+#include <iostream>
+#include <string>
+using namespace std;
+
+class Student
+{
+public:
+    int rollNo;
+    string name;
+    int totalClasses;
+    int attendedClasses;
+
+    void addStudent()
+    {
+        cout << "Enter Roll Number: ";
+        cin >> rollNo;
+        cin.ignore();
+
+        cout << "Enter Student Name: ";
+        getline(cin, name);
+
+        totalClasses = 0;
+        attendedClasses = 0;
+    }
+
+    void markAttendance()
+    {
+        char status;
+
+        cout << "Enter Attendance (P/A): ";
+        cin >> status;
+
+        totalClasses++;
+
+        if(status == 'P' || status == 'p')
+        {
+            attendedClasses++;
+        }
+    }
+
+    void display()
+    {
+        double percentage = 0;
+
+        if(totalClasses > 0)
+        {
+            percentage = (attendedClasses * 100.0) / totalClasses;
+        }
+
+        cout << "\n----------------------------";
+        cout << "\nRoll Number      : " << rollNo;
+        cout << "\nStudent Name     : " << name;
+        cout << "\nTotal Classes    : " << totalClasses;
+        cout << "\nAttended Classes : " << attendedClasses;
+        cout << "\nAttendance %     : " << percentage;
+        cout << "\n----------------------------\n";
+    }
+};
+
+int main()
+{
+    Student students[50];
+    int count = 0;
+    int choice;
+
+    do
+    {
+        cout << "\n===== SCHOOL ATTENDANCE TRACKER =====";
+        cout << "\n1. Add Student";
+        cout << "\n2. Mark Attendance";
+        cout << "\n3. View All Students";
+        cout << "\n4. Exit";
+        cout << "\nEnter Choice: ";
+        cin >> choice;
+
+        switch(choice)
+        {
+            case 1:
+            {
+                students[count].addStudent();
+                count++;
+                cout << "Student Added Successfully!\n";
+                break;
+            }
+
+            case 2:
+            {
+                int roll;
+                bool found = false;
+
+                cout << "Enter Roll Number: ";
+                cin >> roll;
+
+                for(int i = 0; i < count; i++)
+                {
+                    if(students[i].rollNo == roll)
+                    {
+                        students[i].markAttendance();
+                        found = true;
+                        cout << "Attendance Marked!\n";
+                        break;
+                    }
+                }
+
+                if(!found)
+                {
+                    cout << "Student Not Found!\n";
+                }
+
+                break;
+            }
+
+            case 3:
+            {
+                if(count == 0)
+                {
+                    cout << "No Students Available!\n";
+                }
+                else
+                {
+                    for(int i = 0; i < count; i++)
+                    {
+                        students[i].display();
+                    }
+                }
+                break;
+            }
+
+            case 4:
+            {
+                cout << "Program Closed.\n";
+                break;
+            }
+
+            default:
+            {
+                cout << "Invalid Choice!\n";
+            }
+        }
+
+    } while(choice != 4);
+
+    return 0;
+}
